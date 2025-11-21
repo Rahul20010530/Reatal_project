@@ -1,0 +1,15 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Start New Book Rental</h2>
+
+    <form method="post" class="card p-4 shadow-sm" style="max-width: 450px;">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-success">Start Rental</button>
+        <a href="{% url 'admin:rentals_rental_changelist' %}" class="btn btn-secondary mt-2">Cancel</a>
+    </form>
+</div>
+{% endblock %}

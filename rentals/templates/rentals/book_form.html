@@ -1,0 +1,36 @@
+{% extends "admin/change_form.html" %}
+
+{% block extrahead %}
+{{ block.super }}
+
+<script>
+function fetchBookData() {
+    const title = document.getElementById("id_title").value;
+
+    if (!title) {
+        alert("Please enter a book title first!");
+        return;
+    }
+
+    fetch(`/admin/rentals/book/fetch-book/?title=${title}`)
+        .then(res => res.json())
+        .then(data => {
+            if (!data || !data.page_count) {
+                alert("No data found from OpenLibrary!");
+                return;
+            }
+
+            document.getElementById("id_author").value = data.author;
+            document.getElementById("id_page_count").value = data.page_count;
+
+            alert("Book details fetched successfully!");
+        });
+}
+</script>
+
+{% endblock %}
+
+{% block submit_buttons_bottom %}
+<input type="button" value="Fetch from OpenLibrary" class="button" onclick="fetchBookData()">
+{{ block.super }}
+{% endblock %}

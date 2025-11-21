@@ -1,0 +1,19 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Extend Rental</h2>
+
+    <p><strong>Rental:</strong> {{ rental.user }} → {{ rental.book }}</p>
+    <p><strong>Current End Date:</strong> {{ rental.end_date }}</p>
+    <p><strong>Current Total Fee:</strong> ${{ rental.total_fee }}</p>
+
+    <form method="post" class="card p-4 shadow-sm" style="max-width: 450px;">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary">Extend Rental</button>
+        <a href="{% url 'admin:rentals_rental_changelist' %}" class="btn btn-secondary mt-2">Back</a>
+    </form>
+</div>
+{% endblock %}

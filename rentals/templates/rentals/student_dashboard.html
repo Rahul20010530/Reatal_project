@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}My Rentals{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">{{ student.username }}'s Rentals</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <table class="table table-bordered table-striped">
+            <thead class="table-primary">
+                <tr>
+                    <th>Book</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Total Fee</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for rental in rentals %}
+                <tr>
+                    <td>{{ rental.book.title }}</td>
+                    <td>{{ rental.start_date }}</td>
+                    <td>{{ rental.end_date }}</td>
+                    <td>${{ rental.total_fee }}</td>
+                    <td>
+                        {% if rental.is_active %}
+                            <span class="badge bg-success">Active</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Returned</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">No rentals found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="mt-3">
+            <strong>Total Fees: Rs. {{ total_fees }}</strong>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
